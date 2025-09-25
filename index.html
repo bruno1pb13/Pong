@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pong Game</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+        }
+
+        .game-container {
+            text-align: center;
+        }
+
+        canvas {
+            border: 2px solid #fff;
+            background-color: #000;
+        }
+
+        .controls {
+            color: #fff;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .controls p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas" width="800" height="400"></canvas>
+        <div class="controls">
+            <p><strong>Controles:</strong></p>
+            <p>Jogador 1: W (subir) / S (descer)</p>
+            <p>Jogador 2: ↑ (subir) / ↓ (descer)</p>
+            <p>Espaço: Reiniciar jogo</p>
+            <p>D: Toggle Debug Panel</p>
+        </div>
+    </div>
+
+    <script type="module">
+        import { PongGame } from './src/core/PongGame.js';
+
+        const canvas = document.getElementById('gameCanvas');
+        if (canvas) {
+            const game = new PongGame(canvas);
+            game.start();
+        }
+    </script>
+</body>
+</html>
